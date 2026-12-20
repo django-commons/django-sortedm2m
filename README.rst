@@ -128,6 +128,19 @@ list ``migrations.AlterField`` to ``AlterSortedManyToManyField`` (import it
 from ``sortedm2m.operations``).  This operation will take care of changing the
 intermediate tables, add the ordering field and fill in default values.
 
+Renaming a ``SortedManyToManyField``
+===================================
+
+On SQLite, Django's ``RenameField`` can rebuild the intermediate table
+without copying the sort values. If the table already contains rows, the
+migration fails with a ``NOT NULL`` constraint error.
+
+Before applying the generated migration, import
+``RenameSortedManyToManyField`` from ``sortedm2m.operations`` and replace
+``migrations.RenameField`` for the sorted field with
+``RenameSortedManyToManyField``. Keep the same arguments. This renames the
+table in place and preserves the order in both migration directions.
+
 Admin
 =====
 
