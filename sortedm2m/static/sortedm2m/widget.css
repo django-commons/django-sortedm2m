@@ -52,3 +52,31 @@ body.change-form .sortedm2m-container {
 .hide {
     display: none;
 }
+
+/* Keep the related-widget add/change buttons visible on mobile admin viewports */
+@media (max-width: 767px) {
+    .sortedm2m-container,
+    body.change-form .sortedm2m-container {
+        float: none;
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto;
+        max-width: 100%;
+    }
+
+    .sortedm2m-container p.selector-filter,
+    ul.sortedm2m,
+    ul.sortedm2m li {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .sortedm2m-container p.selector-filter input {
+        width: calc(100% - 26px);
+        box-sizing: border-box;
+    }
+
+    .related-widget-wrapper > .related-widget-wrapper-link {
+        flex-shrink: 0;
+    }
+}
